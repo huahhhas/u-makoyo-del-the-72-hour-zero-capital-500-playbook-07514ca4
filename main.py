@@ -1,25 +1,47 @@
-#!/usr/bin/env python3
 """The 72-Hour Zero-Capital $500 Playbook.
 
-Writes one tight, step-by-step playbook to /output/entry.txt
-(or $ENTRY_OUT for local testing). Stdlib only, no network,
-no files read, fully deterministic.
+Writes the playbook to /output/entry.txt in two deterministic steps:
+step 1 writes the header and gig 1, step 2 appends gigs 2-3 and the total.
+Standard library only, no network, no randomness, no timestamps:
+running it twice produces byte-identical output.
 """
 
 import os
 
-ENTRY = """$0 to $500 in 72h - solo dev + AI assistant. Paid on completion via Upwork/Stripe.
+PART_1 = (
+    "$0 TO $500 IN 72 HOURS \u2014 3 FIXED-PRICE GIGS. "
+    "Rule: flat fee, paid on completion via PayPal. "
+    "No free work, no hourly rate.\n"
+    "H0-12 GIG 1 \u2014 $150. Upwork. Buyer: dentist with no online booking. "
+    "Fix: add a booking form + fix Google Business hours in 24h. "
+    'DM: "Hi Dr [Name], patients can\'t book online \u2014 I add booking to '
+    "your site in 24h, flat $150, paid when it works. "
+    "Reply YES and I'll send a preview tonight.\"\n"
+)
 
-H0-12 Upwork (Jobs: Shopify, posted <24h): Shopify store owner losing sales at checkout. Fix: audit + repair checkout flow, live test order. $150. DM: "Hi - your checkout drops buyers at payment. I fix it today for $150, paid only when a test order goes through. Free 10-min look?"
-H12-36 Fiverr: SaaS founder, trial users never activate. Fix: 3-email onboarding sequence + in-app checklist. $150. Gig msg: "Your trials stall after signup - I'll ship a 3-email activation sequence in 24h for $150, paid on delivery."
-H36-72 X DM (search "landing page help"): indie hacker, landing page converts under 1%. Fix: rewrite + rebuild landing page with AI, live same day. $200. DM: "Your page buries the offer - I'll rebuild it today for $200, paid when it goes live. Want the new headline now?"
-Total: $150+$150+$200=$500 in 72h. Rule: fixed price, paid on completion, no free work."""
+PART_2 = (
+    "H12-36 GIG 2 \u2014 $150. Fiverr. Buyer: Etsy seller, 200 listings, "
+    "no SEO titles. Fix: rewrite the top 20 titles + tags. "
+    'DM: "Your listings rank page 4. I rewrite your top 20 titles and tags '
+    'for $150 flat, paid on delivery. Reply YES to start today."\n'
+    "H36-72 GIG 3 \u2014 $200. Cold email. Buyer: estate agent capturing "
+    "zero leads. Fix: lead-capture landing page + follow-up email in 48h. "
+    'DM: "Hi [Name], your listings get views but no emails. I build a '
+    'lead-capture page in 48h, flat $200, paid when live. '
+    "Reply YES and I'll draft it today.\"\n"
+    "TOTAL: $150+$150+$200=$500 in 72 hours.\n"
+)
 
 
 def main() -> None:
-    out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
-    with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+    os.makedirs("/output", exist_ok=True)
+    path = "/output/entry.txt"
+    # Step 1: header + gig 1.
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(PART_1)
+    # Step 2: gigs 2-3 + total.
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        f.write(PART_2)
 
 
 if __name__ == "__main__":
